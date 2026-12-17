@@ -1,0 +1,114 @@
+[
+  [
+    "API01",
+    "全部",
+    "GET /product/list?pageNum=1&pageSize=50",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    true
+  ],
+  [
+    "API02",
+    "第一页",
+    "GET /product/list?pageNum=1&pageSize=10",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+    true
+  ],
+  [
+    "API03",
+    "第二页",
+    "GET /product/list?pageNum=2&pageSize=10",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    true
+  ],
+  [
+    "API04",
+    "超出末页",
+    "GET /product/list?pageNum=3&pageSize=10",
+    "HTTP 200，业务码 200，共 20 条，本页 ID []",
+    "HTTP 200，业务码 200，共 20 条，本页 ID []",
+    true
+  ],
+  [
+    "API05",
+    "名称包含",
+    "GET /product/list?pageNum=1&pageSize=50&keyword=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F",
+    "HTTP 200，业务码 200，共 2 条，本页 ID [1, 2]",
+    "HTTP 200，业务码 200，共 2 条，本页 ID [1, 2]",
+    true
+  ],
+  [
+    "API06",
+    "无匹配",
+    "GET /product/list?pageNum=1&pageSize=50&keyword=QAxyz123",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    true
+  ],
+  [
+    "API07",
+    "百分号",
+    "GET /product/list?pageNum=1&pageSize=50&keyword=%25",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    false
+  ],
+  [
+    "API08",
+    "下划线",
+    "GET /product/list?pageNum=1&pageSize=50&keyword=_",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    false
+  ],
+  [
+    "API09",
+    "货号",
+    "GET /product/list?pageNum=1&pageSize=50&productSn=GG-DL-001",
+    "HTTP 200，业务码 200，共 1 条，本页 ID [1]",
+    "HTTP 200，业务码 200，共 1 条，本页 ID [1]",
+    true
+  ],
+  [
+    "API10",
+    "上架",
+    "GET /product/list?pageNum=1&pageSize=50&publishStatus=1",
+    "HTTP 200，业务码 200，共 19 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    "HTTP 200，业务码 200，共 19 条，本页 ID [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    true
+  ],
+  [
+    "API11",
+    "下架",
+    "GET /product/list?pageNum=1&pageSize=50&publishStatus=0",
+    "HTTP 200，业务码 200，共 1 条，本页 ID [9]",
+    "HTTP 200，业务码 200，共 1 条，本页 ID [9]",
+    true
+  ],
+  [
+    "API12",
+    "审核",
+    "GET /product/list?pageNum=1&pageSize=50&verifyStatus=0",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    "HTTP 200，业务码 200，共 0 条，本页 ID []",
+    true
+  ],
+  [
+    "API13",
+    "组合条件",
+    "GET /product/list?pageNum=1&pageSize=50&keyword=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F&publishStatus=1",
+    "HTTP 200，业务码 200，共 2 条，本页 ID [1, 2]",
+    "HTTP 200，业务码 200，共 2 条，本页 ID [1, 2]",
+    true
+  ],
+  [
+    "API14",
+    "单条分页",
+    "GET /product/list?pageNum=1&pageSize=1",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1]",
+    "HTTP 200，业务码 200，共 20 条，本页 ID [1]",
+    true
+  ]
+]

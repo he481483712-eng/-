@@ -1,0 +1,78 @@
+{
+  "path": "/product/list?pageNum=1&pageSize=10",
+  "status": 200,
+  "code": 200,
+  "total": 20,
+  "products": [
+    {
+      "id": 1,
+      "name": "国家宝藏联名足金千里江山路路通套链",
+      "productSn": "GG-DL-001",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 2,
+      "name": "国家宝藏国韵青瓷莲韵福禄莲升足金古法珐琅挂坠（配绳）",
+      "productSn": "GG-DZ-002",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 3,
+      "name": "莫奈花园硬金荧光珐琅告白玫瑰吊坠（配银链）",
+      "productSn": "MN-DZ-003",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 4,
+      "name": "十里桃花玛瑙手串",
+      "productSn": "MN-SC-004",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 5,
+      "name": "莫奈花园足金古法珐琅春日花语手链",
+      "productSn": "MN-SL-005",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 6,
+      "name": "莫奈系列绮丽花语足金珍珠手链",
+      "productSn": "MN-SL-006",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 7,
+      "name": "莫奈花园春日漫漫足金5G珐琅项链",
+      "productSn": "MN-DL-007",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 8,
+      "name": "梵高盛开的杏花荧光珐琅转运珠",
+      "productSn": "FG-ZY-008",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 9,
+      "name": "节节高升足金和田玉竹节手串",
+      "productSn": "ZY-SC-009",
+      "publishStatus": 0,
+      "verifyStatus": null
+    },
+    {
+      "id": 10,
+      "name": "东方花园S925玛瑙玉髓绣球琉光手链",
+      "productSn": "DF-SC-010",
+      "publishStatus": 1,
+      "verifyStatus": null
+    }
+  ]
+}

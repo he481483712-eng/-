@@ -1,0 +1,141 @@
+{
+  "path": "/product/list?pageNum=1&pageSize=50&publishStatus=1",
+  "status": 200,
+  "code": 200,
+  "total": 19,
+  "products": [
+    {
+      "id": 1,
+      "name": "国家宝藏联名足金千里江山路路通套链",
+      "productSn": "GG-DL-001",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 2,
+      "name": "国家宝藏国韵青瓷莲韵福禄莲升足金古法珐琅挂坠（配绳）",
+      "productSn": "GG-DZ-002",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 3,
+      "name": "莫奈花园硬金荧光珐琅告白玫瑰吊坠（配银链）",
+      "productSn": "MN-DZ-003",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 4,
+      "name": "十里桃花玛瑙手串",
+      "productSn": "MN-SC-004",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 5,
+      "name": "莫奈花园足金古法珐琅春日花语手链",
+      "productSn": "MN-SL-005",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 6,
+      "name": "莫奈系列绮丽花语足金珍珠手链",
+      "productSn": "MN-SL-006",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 7,
+      "name": "莫奈花园春日漫漫足金5G珐琅项链",
+      "productSn": "MN-DL-007",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 8,
+      "name": "梵高盛开的杏花荧光珐琅转运珠",
+      "productSn": "FG-ZY-008",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 10,
+      "name": "东方花园S925玛瑙玉髓绣球琉光手链",
+      "productSn": "DF-SC-010",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 11,
+      "name": "【腕美】莫奈花园足金珐琅玫瑰转运珠",
+      "productSn": "MN-ZY-011",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 12,
+      "name": "足金金条1g-生日快乐",
+      "productSn": "JT-JP-012",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 13,
+      "name": "爆闪心动信号5G黄金吊坠",
+      "productSn": "XB-DZ-013",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 14,
+      "name": "【腕美】马上丰收硬金珐琅开心生肖马黄金转运珠（配镯）",
+      "productSn": "SX-ZY-014",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 15,
+      "name": "【腕美】好运加冠足金硬金生肖马黄金转运珠",
+      "productSn": "SX-ZY-015",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 16,
+      "name": "【腕美】小马车足金硬金生肖马黄金转运珠（配镯）",
+      "productSn": "SX-ZY-016",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 17,
+      "name": "【腕美】莫奈花园心愿玫瑰足金珍珠蝴蝶转运珠",
+      "productSn": "MN-ZY-017",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 18,
+      "name": "莫奈花园浮光入梦足金珐琅套链",
+      "productSn": "MN-DL-018",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 19,
+      "name": "冰雪绮缘荧光珐琅硬足金雪花吊坠（无配链）",
+      "productSn": "BX-DZ-019",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 20,
+      "name": "莫奈系列小花仙足金珍珠珐琅蝴蝶挂坠（配六珠链）",
+      "productSn": "MN-DZ-020",
+      "publishStatus": 1,
+      "verifyStatus": null
+    }
+  ]
+}

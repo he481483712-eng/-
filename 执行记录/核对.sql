@@ -1,0 +1,1 @@
+SELECT id,name,product_sn,publish_status,verify_status FROM pms_product WHERE delete_status=0 ORDER BY id;

@@ -1,0 +1,22 @@
+{
+  "path": "/product/list?pageNum=1&pageSize=50&keyword=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F&publishStatus=1",
+  "status": 200,
+  "code": 200,
+  "total": 2,
+  "products": [
+    {
+      "id": 1,
+      "name": "国家宝藏联名足金千里江山路路通套链",
+      "productSn": "GG-DL-001",
+      "publishStatus": 1,
+      "verifyStatus": null
+    },
+    {
+      "id": 2,
+      "name": "国家宝藏国韵青瓷莲韵福禄莲升足金古法珐琅挂坠（配绳）",
+      "productSn": "GG-DZ-002",
+      "publishStatus": 1,
+      "verifyStatus": null
+    }
+  ]
+}

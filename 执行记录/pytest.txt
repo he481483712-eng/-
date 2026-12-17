@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.5.0
+configfile: pytest.ini
+plugins: anyio-4.7.0
+collecting ... collected 6 items
+
+test_product.py::test_literal_search[] PASSED                            [ 16%]
+test_product.py::test_literal_search[\u56fd\u5bb6\u5b9d\u85cf] PASSED    [ 33%]
+test_product.py::test_literal_search[QAxyz123] PASSED                    [ 50%]
+test_product.py::test_literal_search[%] FAILED                           [ 66%]
+test_product.py::test_literal_search[_] FAILED                           [ 83%]
+test_product.py::test_pagination PASSED                                  [100%]
+
+================================== FAILURES ===================================
+___________________________ test_literal_search[%] ____________________________
+test_product.py:31: in test_literal_search
+    assert result['data']['total'] == len(expected)
+E   assert 20 == 0
+E    +  where 0 = len([])
+___________________________ test_literal_search[_] ____________________________
+test_product.py:31: in test_literal_search
+    assert result['data']['total'] == len(expected)
+E   assert 20 == 0
+E    +  where 0 = len([])
+=========================== short test summary info ===========================
+FAILED test_product.py::test_literal_search[%] - assert 20 == 0
+FAILED test_product.py::test_literal_search[_] - assert 20 == 0
+========================= 2 failed, 4 passed in 0.94s =========================

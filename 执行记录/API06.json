@@ -1,0 +1,7 @@
+{
+  "path": "/product/list?pageNum=1&pageSize=50&keyword=QAxyz123",
+  "status": 200,
+  "code": 200,
+  "total": 0,
+  "products": []
+}

@@ -1,0 +1,404 @@
+{
+  "info": {
+    "name": "商品列表回归",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/mall-admin"
+    },
+    {
+      "key": "username",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "authorization",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "登录并保存令牌",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const a=pm.response.json();pm.expect(a.code).to.eql(200);pm.collectionVariables.set(\"authorization\",a.data.tokenHead+a.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API01 全部",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(20);pm.expect(d.list.map(x=>x.id)).to.eql([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API02 第一页",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=10",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(20);pm.expect(d.list.map(x=>x.id)).to.eql([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API03 第二页",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=2&pageSize=10",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(20);pm.expect(d.list.map(x=>x.id)).to.eql([11, 12, 13, 14, 15, 16, 17, 18, 19, 20])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API04 超出末页",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=3&pageSize=10",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(20);pm.expect(d.list.map(x=>x.id)).to.eql([])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API05 名称包含",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&keyword=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(2);pm.expect(d.list.map(x=>x.id)).to.eql([1, 2])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API06 无匹配",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&keyword=QAxyz123",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(0);pm.expect(d.list.map(x=>x.id)).to.eql([])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API07 百分号",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&keyword=%25",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(0);pm.expect(d.list.map(x=>x.id)).to.eql([])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API08 下划线",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&keyword=_",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(0);pm.expect(d.list.map(x=>x.id)).to.eql([])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API09 货号",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&productSn=GG-DL-001",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(1);pm.expect(d.list.map(x=>x.id)).to.eql([1])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API10 上架",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&publishStatus=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(19);pm.expect(d.list.map(x=>x.id)).to.eql([1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API11 下架",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&publishStatus=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(1);pm.expect(d.list.map(x=>x.id)).to.eql([9])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API12 审核",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&verifyStatus=0",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(0);pm.expect(d.list.map(x=>x.id)).to.eql([])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API13 组合条件",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=50&keyword=%E5%9B%BD%E5%AE%B6%E5%AE%9D%E8%97%8F&publishStatus=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(2);pm.expect(d.list.map(x=>x.id)).to.eql([1, 2])});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API14 单条分页",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/product/list?pageNum=1&pageSize=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{authorization}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 和业务码\",()=>{pm.response.to.have.status(200);pm.expect(pm.response.json().code).to.eql(200)});",
+              "pm.test(\"核对本次 SQL 快照\",()=>{const d=pm.response.json().data;pm.expect(d.total).to.eql(20);pm.expect(d.list.map(x=>x.id)).to.eql([1])});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
